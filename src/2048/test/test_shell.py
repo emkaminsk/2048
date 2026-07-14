@@ -47,7 +47,8 @@ with sync_playwright() as p:
     frame_src = page.locator("#game-frame").get_attribute("src")
     assert "snake" in frame_src, f"frame should switch to snake, got {frame_src}"
     # sidebar closes after selection
-    assert not page.locator("#sidebar").evaluate("el => el.classList.contains('open')"), "sidebar should close after pick"
+    sidebar_open = page.locator("#sidebar").evaluate("el => el.classList.contains('open')")
+    assert not sidebar_open, "sidebar should close after pick"
     snake = page.frame_locator("#game-frame")
     assert snake.locator("h1", has_text="Snake").count() == 1, "snake placeholder heading missing"
     print("OK: Snake selection swaps iframe and closes sidebar")

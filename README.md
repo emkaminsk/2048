@@ -42,7 +42,7 @@ Currently included:
         ├── game.js     # Arkanoid game logic (loads levels from levels/)
         ├── levels/
         │   ├── README.txt   # Level text-file format reference
-        │   └── level1..5.txt   # Level layouts (one char per tile)
+        │   └── level1..10.txt   # Level layouts (one char per tile)
         └── test/
             └── test_levels.py   # Level format + Playwright loading tests
 ```
