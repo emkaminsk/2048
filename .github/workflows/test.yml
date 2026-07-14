@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Playwright browser
+        run: uv run --with playwright playwright install --with-deps chromium
+
+      - name: Start app
+        run: |
+          uv run --with flask==2.3.3 --with Werkzeug==2.3.7 flask --app app run --port 5099 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:5099/ >/dev/null && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:5099/ >/dev/null
+
+      - name: Run test suites
+        run: |
+          uv run --with playwright python src/2048/test/test_shell.py
+          uv run --with playwright python src/snake/test/test_snake.py
+          uv run --with playwright python src/arkanoid/test/test_levels.py

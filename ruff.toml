@@ -1,0 +1,10 @@
+# Ruff config. Run: uv run --with ruff ruff check .   and   uv run --with ruff ruff format .
+line-length = 120
+target-version = "py311"
+
+[lint]
+# E/F = pyflakes + pycodestyle, I = import sorting, UP = pyupgrade, B = bug-prone patterns.
+select = ["E", "F", "I", "UP", "B"]
+
+[format]
+quote-style = "single"

@@ -2,3 +2,4 @@ __pycache__
 .catestenv
 *nginx.conf
 *.bak
+.claude/settings.local.json

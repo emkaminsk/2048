@@ -59,8 +59,8 @@ def parse_level_text(text):
     Python result can be compared directly against the browser result.
     """
     tiles = []
-    lines = [l.rstrip('\r') for l in text.split('\n')]
-    rows  = [l for l in lines if not l.startswith('#') and l.strip()]
+    lines = [ln.rstrip('\r') for ln in text.split('\n')]
+    rows = [ln for ln in lines if not ln.startswith('#') and ln.strip()]
     for r, line in enumerate(rows):
         for c, ch in enumerate(line):
             ch_up = ch.upper()
